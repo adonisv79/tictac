@@ -1,0 +1,62 @@
+/* Root Variables */
+:root {
+  --primary: #ff6b6b;
+  --secondary: #4ecdc4;
+  --tertiary: #45b7d1;
+  --dark: #2d3436;
+  --light: #f7f1e3;
+  --error: #e17055;
+  --success: #00b894;
+  --warning: #fdcb6e;
+  --border: #dfe6e9;
+  --background: #ffffff;
+  --text: #2d3436;
+  --text-secondary: #636e72;
+  --focus: #74b9ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Focus styling for accessibility */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Screen reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Loading spinner */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--border);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

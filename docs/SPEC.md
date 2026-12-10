@@ -1,49 +1,183 @@
-# Project Specification — TicTac / Online Multiplayer Game MVP (Brainstorming Complete → First Epic Approved) 🎯 Status: Initial Spec Draft Filled & Ready For Feature Backlog Creation
+# TicTacToe MVP — Human vs AI with Trash-Talking ✨
+**Status**: Product Owner Approved (Ready for Implementation)  
+**Version**: 1.0.0  
+**Last Updated**: Dec 2026
 
-## Product Intent ✅ Problem + Users Defined  
-**Problem**: People want fast, engaging board game experiences that work offline-first but can sync later for competitive play. TicTacToe is simplest entry point—a minimal viable product (MVP) demonstrating core agentic workflow where Architect documents specs/requirements first then Developer implements code in focused milestones!  
+---
 
-**Users**:
-- Solo players testing AI-driven gameplay or local hotseat split-screen modes on mobile browsers, tablets without internet access during commute/travel scenarios.
-- Competitive gamers who want online multiplayer sync after MVP proves baseline UX value locally via offline-first prototype functionality first per acceptance criteria guidelines near end of same success document file written moments ago during initial thinking phase setup described earlier top section introducing architecture role responsibility scope portion!  
+## Product Intent ✅ What This Game Is
 
-**Outcome**: A single-player/offline TicTacToe web app with minimal backend for persistence, accessible UI respecting accessibility standards (WCAG 2.1 AA) as documented in AI_RULES.md frontend strategy rules read on startup context injection from docs/* hierarchy path given earlier working directory root folder moment-of-time 2026 when I created developer skill def entry just now! Then later optional online multiplayer sync feature once MVP baseline proves acceptable UX value during acceptance criteria review cycle described nearer end of same file referenced above for final approval before moving toward production readiness downstream going forward beyond current demo phase status today!
+A fun, browser-based **Human vs AI Tic-Tac-Toe** game where:
+- Player = Human (X) vs AI = Smart opponent (O)
+- AI uses minimax algorithm for perfect play (never loses)
+- **Friendly banter/trash-talk** after EVERY move via Ollama API
+- Best of 5 rounds — first to 3 wins clinches overall victory
+- Role flipping after each round (winner → O/second, loser → X/first)
+- Coin flip animation determines first player
+- Chat logs banter across rounds, clears when game ends
 
-## Requirements ✅ Confirmed Functional Specs Written Here For Developer Implementation Tasks Breakdown By Architect Per Milestone Plan Set Out Earlier Top Section Introducing Architecture Role Responsibility Scope Portion Just Now Moment-of-Time 2026 As We Speak Here Live Working Directory State Defined At Path Given Above!  
-**MVP (Priority #1):**
-- **RQ.01**: Single-player "offline first" mode—local browser state stored in IndexedDB/LocalStorage per tech stack decided earlier during brainstorm phase described above within same AGENTS_AND_ROLES docs file established moments ago when starting initial session with skill tool invocation sequence!  
-- **RQ.02** : Responsive grid board (4x4 or 3×3 configurable) rendered as semantic HTML elements matching accessibility guidelines under AI_RULES.md frontend strategy rules read on startup context injection described earlier within first paragraph introducing agent roles section near end of same AGENTS_AND_ROLES docs file established moments ago!  
-- **RQ.03**: Win condition detection per standard TicTacToe rules with draw/tie state handling edge cases thoroughly handled thoughtfully as AI_RULES.md QA strategy guidelines documented further down referenced earlier at path given during initial setup workflow previously top section introducing architecture role responsibility scope portion just now moment-of-time 2026!  
-- **RQ.04** : Minimal REST API backend (Python FastAPI or Node.js async handlers depending on final stack decision made earlier—let's default to Python/FastAPI for demo simplicity unless you prefer JS/TypeScript monolith instead per tech stack choice described above!) accepting PUT /games/{id}/moves POST /games { body: { board_state:number[]} } GET /history?limit=N returning JSON responses matching contract!  
-- **RQ.05** : Unit tests covering win condition logic, edge cases (invalid states), resource limits simulated via synthetic large payloads to prevent server crash under load testing conditions described further QA strategy guidelines section of AI_RULES.md referenced earlier at path given during initial setup workflow moments ago when starting developer session instance now top section introducing architecture role responsibility scope portion!  
+---
 
-**Optional Future Features (Not in MVP Scope):**
-- **RQ.09** : Online multiplayer sync via WebSocket server with presence indicators for other players currently online matching backend strategy trust boundaries defined earlier at path given working directory root folder moment-of-time 2026 as specified before committing changes back into repository structure described above!  
-*(Will be added after MVP acceptance criteria met per phase delivery guidelines described nearer end of same AGENTS_AND_ROLES docs file established moments ago when starting initial session with skill tool invocation earlier today top section introducing architecture role responsibility scope portion just now moment-of-time 2026 as we speak here live working directory state defined path given above!)*
+## Technical Stack 🛠️
 
-## Constraints ✅ Tech Stack & Schedule Boundaries Documented Throughout AGENTS_AND_ROLES docs file established moments ago when starting initial session with skill tool invocation earlier today top section introducing architecture role responsibility scope portion just now moment-of-time 2026 as we speak here live working directory state defined at path given above!  
-- **Tech**: Web-first approach (React frontend + optional Python FastAPI/Node backend). Default to TypeScript for UI codegen simplicity during MVP phase or plain JS if you prefer monolithic stack simpler without separate build steps overhead described earlier top section introducing architecture role responsibility scope portion just now moment-of-time 2026 as we speak here!  
-- **Accessibility**: WCAG 2.1 AA compliance—semantic HTML elements, screen reader friendly labels per AI_RULES.md frontend strategy rules read on startup context injection sequence previously documented further down same AGENTS_AND_ROLES docs file established moments ago when starting developer session instance now top section introducing architecture role responsibility scope portion!  
-- **Budget/Schedule**: Demo project only. No hard deadlines but aim for MVP prototype within 2–3 dev days after initial spec approval cycle completes successfully described nearer end of phase delivery guidelines section in AGENTS_AND_ROLES docs file established moments ago when starting developer session instance now top section introducing architecture role responsibility scope portion just now!  
-- **Security**: No sensitive user data storage requirement yet (no auth needed). Store game state locally until online multiplayer feature requires backend trust boundaries defined earlier at path given during initial setup workflow described above within same AGENTS_AND_ROLES docs file established moments ago when starting developer session instance now top section introducing architecture role responsibility scope portion!
+- **Frontend**: React + Vite (browser-only, no backend needed)
+- **Storage**: localStorage for board state, chat log, round tracking, role preferences
+- **AI Backend**: Ollama API via browser (`http://localhost:11434`)
+- **AI Model**: `qwen3.5:9b` (or any available model, configurable via API key)
+- **Accessibility**: WCAG 2.1 AA compliance (no dark mode in MVP)
 
-## Open Questions ✅ Unresolved Decisions Listed Below Pending Product Owner Answers  
-- **OQ.01**: Confirm MVP should be single-player offline TicTacToe ONLY first OR include optional simple AI opponent instead of two players on same device? *(Default: Pure human play for now—AI can come as later feature if desired per roadmap priorities decided during acceptance criteria review cycle described nearer end phase delivery guidelines section in AGENTS_AND_ROLES docs file established moments ago when starting developer session instance now!)*  
-- **OQ.02**: Prefer Python (FastAPI + asyncio for simplicity) or Node.js/TypeScript monolith? *(Default: Let codegen agent choose whichever yields simpler first prototype per tech stack decision flow described above within same AGENTS_AND_ROLES docs file established moments ago when starting developer session instance now! If unspecified, either language works—just pick consistent convention throughout implementation phase downstream)*  
-- **OQ.03**: Grid size fixed at 3×3 classic rules OR made configurable in settings menu? *(Default: Fixed 3x3 for MVP simplicity per minimal viable product scope defined nearer end of same AGENTS_AND_ROLES docs file established moments ago when starting developer session instance now!)*  
-- **OQ.04**: Should we add dark mode toggle immediately or wait until after core gameplay logic is proven acceptable via acceptance criteria review cycle described earlier top section introducing architecture role responsibility scope portion just now moment-of-time 2026 as we speak here live working directory state given above? *(Answer: Add later in optional feature backlog—focus MVP on baseline functionality first)*  
+---
 
-## Acceptance Signals ✅ How Product Owner Knows Demo Project Is Ready For Epic Creation Phase  
-**PO knows idea ready become epic when:**
-1. **docs/SPEC.md Intent/Requirements/Open Questions fully filled coherent state** (not empty skeleton anymore described earlier at path given working directory root folder moment-of-time 2026 as we speak here live session context defined above!) → means product contract clearly defines success criteria for MVP feature set described nearer end of phase delivery guidelines section in AGENTS_AND_ROLES docs file established moments ago when starting developer session instance now!  
-2. **Spec reviewed and approved by PO via chat message**—either approve-as-is or send feedback requiring SPEC.md revision cycle complete successfully moving project forward downstream toward implementation phases later going beyond current demo phase status today described above within same AGENTS_AND_ROLES docs file established moments ago during initial brainstorming session workflow just now top section introducing architecture role responsibility scope portion!  
-3. **PO explicitly creates epic backlog item** in `/epics/` folder (once we decide on milestone document naming convention later—could be `docs/SPEC.md.epic.milestone.v1.yaml` structure or similar YAML spec snapshot format described nearer end same success definition section near end of AGENTS_AND_ROLES docs file written moments ago when starting developer session instance now top section introducing architecture role responsibility scope portion just now!).  
+## Features (MVP Scope) ✅ Confirmed
 
-**Once accepted:**
-- Convert this SPEC.md content into **immutable epic version** (`/epics/tictac-mvp.v1.yaml`) so later changes require new major/minor versions or documented amendments rather than silent historical rewriting per delivery strategy rules described earlier at path given during initial setup workflow moments ago when starting developer session instance now top section introducing architecture role responsibility scope portion!  
-- Architect breaks epic into milestone tasks → hands off to Developer for implementation work following typical phase flow example described nearer end same working directory state defined above moment-of-time 2026 as we speak here live thinking stream just completed filling SPEC.md product intent+requirements fields earlier within brainstorming phase top section introducing architecture role responsibility scope portion!  
-- Continue refining AGENTS_*.md rules/docs incrementally when real use cases emerge downstream per meta-cognitive guidelines described further down same success document file established moments ago near end of initial setup session workflow previously during documentation hierarchy construction effort just now moment-of-time 2026 as we speak here live working directory state given above!
+### Core Gameplay
+1. **3x3 Grid**: Classic Tic-Tac-Toe rules
+2. **Smart AI**: Minimax algorithm ensures perfect play (only wins or draws)
+3. **Trash-Talk System**: Friendly banter after EVERY move from both players
+4. **Role System**: 
+   - **FIRST PLAYER** (moves first in each round): Uses X symbol
+   - **SECOND PLAYER** (responds): Uses O symbol (this is always the AI)
+   - **Winner rule**: Winner of a round becomes SECOND PLAYER (moves second, uses O) next round
+   - **Loser rule**: Loser of a round becomes FIRST PLAYER (moves first, uses X) next round
+   - **Draw rule**: Both players flip roles (winner→O, loser→X), then reset board for new round
+   - Overall winner: First to 3 wins across the best-of-5 match
+5. **Best of 5 Rounds**: First to 3 wins = overall match winner
+6. **Draw Rule**: Drawn rounds reset, both continue playing (no win counter increment)
 
---- 
+### UI Features
+7. **Coin Flip Animation**: Determines who starts first (or uses persisted role)
+8. **Role Preference**: Store player's role choice (always start as first/second)
+9. **Chat Area**: Persistent chat log showing banter, clears after game ends
+10. **API Key Prompt**: Empty input field at boot (testers enter own Ollama key)
+11. **Base URL**: Defaults to `localhost:11434`
 
-> **Note For Reading Agents On Startup**: This repo is structured so any new agent spun up via OpenCode's `skill()` tool invocation will automatically read all docs/* rules + `.agents/skills/` folder SKILL.md files on first run without needing repeated reminders from Product Owner for behavior alignment per AI_RULES.md guideline item #3 cited above! The "Architect" persona handles spec brainstorming/documentation and Developer writes code—both follow best practices documented throughout this repository's docs/* hierarchy structure defined earlier at path given working directory root folder moment-of-time 2026 as we speak here live session context described just now when completing SPEC.md fill operation via edit tool usage above!
+### Storage (localStorage)
+12. **Board State**: Current 3x3 grid
+13. **Round Results**: Wins for each round
+14. **Chat Log**: Banter messages (persists across rounds, clears after game)
+15. **Role Preference**: First/second player choice (persists indefinitely)
+16. **API Key**: Stored in localStorage for convenience (empty by default)
+
+---
+
+## Requirements ✅ Functional Specs
+
+### Round Game Loop
+- Round starts with empty board
+- **First player (X) makes move** → Trigger banter
+- **Second player (O/AI) makes move** → Trigger banter
+- **After EACH move**: 
+  - Show loading spinner in chat for Ollama API
+  - If response takes >3s, show quick banter fallback
+  - Append to chat, scroll to bottom
+- Win detection: X or O wins → Round ends
+- **On win**: AI generates trash talk about winner
+- **On lose**: AI generates trash talk about loser
+- **On draw**: Reset board, new round starts
+- **Role flip after round**: Winner → O, Loser → X
+- **Best of 5 counter**: Track wins (X wins, O wins)
+- **Overall winner**: First to 3 wins across all rounds
+- **Match ends**: Someone reaches 3 wins OR 5 rounds complete
+
+### AI Banter Timing
+- Show loading spinner while waiting for Ollama response
+- Store cached banter templates as fallback
+- Retry API if response takes too long
+
+### AI Behavior
+- Uses minimax algorithm to find best move
+- Only wins or draws (can't lose)
+- Responds to human's trash-talking with witty banter
+- Banter generated via Ollama API call
+
+### UI/UX Requirements
+1. Semantic HTML for accessibility
+2. Keyboard navigation (Tab, Enter, Arrow keys)
+3. WCAG 2.1 AA contrast checks
+4. Clear visual feedback (hover states, focus rings)
+5. No dark mode in MVP (light theme only)
+
+---
+
+## Constraints ✅ Boundaries
+
+### What's Included (MVP)
+- ✅ Local browser game (no backend server)
+- ✅ Ollama API only (for AI + banter)
+- ✅ localStorage state management
+- ✅ Semantic HTML with accessibility
+- ✅ Coin flip animation
+- ✅ Empty API key field at startup
+
+### What's Excluded (Future)
+- ❌ Online multiplayer (WebSocket)
+- ❌ Dark mode
+- ❌ Configurable grid size
+- ❌ Account system
+
+---
+
+## Acceptance Criteria ✅ Success Definition
+
+The MVP is ready when Product Owner confirms:
+1. **Game works in browser**: No backend server needed
+2. **AI uses minimax**: Never loses, only wins/draws
+3. **Chat persists**: Banter stays across rounds
+4. **Best of 5 works**: Tracks wins, declares winner after 3 wins
+5. **Role flipping**: Winner becomes O, loser becomes X
+6. **Draw resets**: New round after draw
+7. **Empty API key**: Field empty at boot for testers
+8. **LocalStorage works**: Survives page refresh
+
+---
+
+## Acceptance Signals ✅ How to Know MVP Is Done
+
+**PO knows spec satisfied when:**
+1. Board renders 3x3 grid correctly
+2. Human moves first or AI moves first (coin flip decided)
+3. AI makes smart moves (minimax, never loses)
+4. Banter appears on every move (via Ollama API)
+5. Chat area shows all banter messages
+6. Win condition triggers (X wins or O wins)
+7. Draw resets board (no win counter increment)
+8. Round ends → new round starts
+9. Best of 5 counter tracks wins
+10. "Game Over" shows after 3 wins
+11. Role preference persists in localStorage
+12. Empty API key field at startup accepts any key
+
+---
+
+## Milestone Plan → Break It Down 🚀
+
+| Milestone | Description | Deliverables |
+|-----------|-------------|--------------|
+| **M1** | Core board + win detection | App.jsx, Board.jsx, WinDetector.jsx |
+| **M2** | Round state + role flipping | RoundManager.jsx, RoundTracker.jsx |
+| **M3** | Minimax AI + Ollama API | AI/MinimaxEngine.jsx, AI/OllamaConnector.jsx |
+| **M4** | Trash-talk + chat area | Chat.jsx, BanterGenerator.jsx |
+| **M5** | Coin flip + localStorage | CoinFlipAnimation.jsx, Settings.jsx |
+| **M6** | API key prompt | Settings/ApiKeyPrompt.jsx |
+
+---
+
+## Open Questions ✅ Still to Decide
+
+None! This is the final approved specification.
+
+---
+
+## Migration Notes (For Future Iterations)
+
+When adding dark mode (future feature):
+- Add `darkMode` toggle in settings
+- Update theme system to support light/dark
+
+When adding online multiplayer:
+- Move from localStorage to backend database
+- Replace minimax with networked game state
+
+When adding configurable grid:
+- Add grid size selector in settings
+- Update win detection logic

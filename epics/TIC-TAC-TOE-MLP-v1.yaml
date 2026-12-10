@@ -1,0 +1,79 @@
+---
+epic: TIC-TAC-TOE-MVP-v1.yaml
+version: "1.0.0"
+status: approved
+title: "Human vs AI TicTacToe — Smart Play with Friendly Banter"
+description: "Best-of-5 match between human and AI opponent using Ollama API. Features minimax perfect AI, friendly trash talk after every move, persistent chat, role flipping (winner→O/second, loser→X/first), coin flip animation."
+tech-stack:
+  frontend: "React + Vite"
+  backend: "None (Ollama API only at localhost:11434)"
+  storage: "LocalStorage (board, chat, role preferences, API key)"
+  ai-model: "qwen3.5:9b or any model via API key"
+features:
+  - "3x3 game board (semantic HTML, WCAG accessible)"
+  - "Smart AI with minimax algorithm (guaranteed win or draw, never loses)"
+  - "Friendly banter after EVERY move (via Ollama API)"
+  - "Best of 5 round matches (first to 3 wins = overall match winner)"
+  - "Role flipping: winner becomes O (second player), loser becomes X (first player)"
+  - "Draws reset to fresh round (no win counter increment)"
+  - "Coin flip animation to determine first player"
+  - "Persistent chat log across rounds, clears after game ends"
+  - "Role preference stored in localStorage (always first/second)"
+  - "Empty API key field at startup for testers"
+acceptance-criteria:
+  - "Game works in browser without backend server"
+  - "AI uses minimax (guaranteed win or draw in optimal play)"
+  - "Chat persists across rounds, clears after match"
+  - "Best of 5: 3 wins = overall champion"
+  - "All banter via friendly tone"
+  - "LocalStorage survives page refresh"
+  - "Coin flip runs when no persisted role"
+milestone-plan:
+  milestone-1: "Core 3x3 Board & Win Detection"
+  description: "Renders game grid, handles moves, detects win/draw"
+  deliverables:
+    - "frontend/src/App.jsx (main entry)"
+    - "frontend/src/Board.jsx (3x3 grid)"
+    - "frontend/src/WinDetector.jsx (win conditions)"
+  test: "Board renders, win detection triggers, draw triggers"
+  
+  milestone-2: "Round Manager & Role Flipping"
+  description: "Tracks wins across rounds, flips roles after each round"
+  deliverables:
+    - "frontend/src/RoundManager.jsx"
+    - "frontend/src/RoleFlipper.jsx"
+  test: "Role flips after win: winner→O, loser→X"
+  
+  milestone-3: "Minimax AI & Ollama Integration"
+  description: "Connects to Ollama API, implements minimax, responds with banter"
+  deliverables:
+    - "frontend/src/AI/MinimaxEngine.jsx"
+    - "frontend/src/AI/OllamaConnector.jsx"
+    - "frontend/src/AI/BanterGenerator.jsx"
+  test: "AI makes perfect moves, banter appears, API key used"
+
+  milestone-4: "Friendly Banter & Chat Area"
+  description: "Chat component, append banter messages, scroll behavior"
+  deliverables:
+    - "frontend/src/Chat.jsx"
+    - "frontend/src/api/banterApi.js"
+    - "frontend/src/utils/chatHelpers.js"
+  test: "Chat persists across rounds, clears after match"
+
+  milestone-5: "Coin Flip & LocalStorage"
+  description: "Coin flip animation, localStorage for state/role preference"
+  deliverables:
+    - "frontend/src/CoinFlipAnimation.jsx"
+    - "frontend/src/Settings.jsx"
+  test: "Coin flip runs, role persists, prefers localStorage value"
+
+  milestone-6: "API Key Prompt & Settings"
+  description: "Empty API key input field at boot"
+  deliverables:
+    - "frontend/src/Settings/ApiKeyPrompt.jsx"
+  test: "Empty field displays, accepts any API key"
+
+---
+# End of Epic
+status: approved
+specification-path: "docs/SPEC.md"
