@@ -1,0 +1,280 @@
+# Milestones & Tasks for Human vs AI TicTacToe MVP
+# Breaking down implementation into tickable, testable units
+
+epic: TIC-TAC-TOE-MVP-v1.yaml
+spec: docs/SPEC.md
+milestone-version: "1.0.0"
+
+---
+
+milestone: "MS-001"
+title: "Core Game Board & Win Detection"
+description: "Basic 3x3 grid with move handling and win detection"
+priority: 1
+status: pending
+estimated-hours: 2
+tasks:
+  - task: "MS-001-T1"
+    description: "Create basic 3x3 grid using semantic HTML"
+    file: "frontend/src/board/Board.jsx"
+    test: "npx vitest src/board/Board.test.jsx"
+    acceptance: "Three rows of three cells render correctly"
+  
+  - task: "MS-001-T2"
+    description: "Add cell click handlers"
+    file: "frontend/src/board/Cell.jsx"
+    test: "Click on empty cell triggers move"
+    acceptance: "Click event changes cell state from null to X/O"
+  
+  - task: "MS-001-T3"
+    description: "Implement win detection algorithm"
+    file: "frontend/src/utils/winDetector.js"
+    test: "frontend/src/utils/WinDetector.test.jsx"
+    acceptance: "Detects row, column, diagonal wins correctly"
+  
+  - task: "MS-001-T4"
+    description: "Add draw detection"
+    file: "frontend/src/utils/winDetector.js"
+    test: "When board full, detect draw condition"
+    acceptance: "No win, board full = return draw state true"
+
+---
+
+milestone: "MS-002"
+title: "Round Management & State"
+description: "Track wins across rounds, role flipping logic"
+priority: 2
+status: pending
+estimated-hours: 1
+tasks:
+  - task: "MS-002-T1"
+    description: "Create round tracker component"
+    file: "frontend/src/RoundTracker.jsx"
+    test: "Round count increments, wins tracked per player"
+    acceptance: "X wins and O wins counters update correctly"
+  
+  - task: "MS-002-T2"
+    description: "Implement role flipping algorithm"
+    file: "frontend/src/RoleFlipper.jsx"
+    test: "On round end, winner→O, loser→X"
+    acceptance: "Next round starts with correct roles"
+
+---
+
+milestone: "MS-003"
+title: "Minimax AI Engine"
+description: "Perfect play AI using minimax algorithm"
+priority: 1
+status: pending
+estimated-hours: 2
+tasks:
+  - task: "MS-003-T1"
+    description: "Implement minimax recursive function"
+    file: "frontend/src/ai/MinimaxEngine.jsx"
+    test: "frontend/src/ai/MinimaxEngine.test.jsx"
+    acceptance: "Returns best move at depth 9"
+  
+  - task: "MS-003-T2"
+    description: "Handle first move optimization"
+    file: "frontend/src/ai/MinimaxEngine.jsx"
+    test: "First move = center cell (4)"
+    acceptance: "Takes center if available"
+
+---
+
+milestone: "MS-004"
+title: "Ollama API Integration"
+description: "Connect to Ollama for banter and AI responses"
+priority: 1
+status: pending
+estimated-hours: 1.5
+tasks:
+  - task: "MS-004-T1"
+    description: "Create OllamaConnector class"
+    file: "frontend/src/ai/OllamaConnector.jsx"
+    test: "POST to localhost:11434/api/generate succeeds"
+    acceptance: "Returns response text from API call"
+  
+  - task: "MS-004-T2"
+    description: "Extract move index from AI response"
+    file: "frontend/src/ai/OllamaConnector.jsx"
+    test: "Response contains single number (0-8)"
+    acceptance: "Extracts integer 0-8 from response text"
+  
+  - task: "MS-004-T3"
+    description: "Handle API errors gracefully"
+    file: "frontend/src/ai/OllamaConnector.jsx"
+    test: "Network error returns null"
+    acceptance: "Doesn't crash on timeout/failure"
+
+---
+
+milestone: "MS-005"
+title: "Banter Generation System"
+description: "Friendly banter via Ollama API with fallbacks"
+priority: 2
+status: pending
+estimated-hours: 1
+tasks:
+  - task: "MS-005-T1"
+    description: "Create BanterGenerator component"
+    file: "frontend/src/ai/BanterGenerator.jsx"
+    test: "Generates witty banter response"
+    acceptance: "Returns 10-15 character strings"
+  
+  - task: "MS-005-T2"
+    description: "Add loading spinner"
+    file: "frontend/src/chat/Chat.jsx"
+    test: "Shows spinner while API call pending"
+    acceptance: "Loading indicator visible during response"
+  
+  - task: "MS-005-T3"
+    description: "Implement fallback banter templates"
+    file: "frontend/src/utils/chatHelpers.js"
+    test: "Generates friendly messages if API fails"
+    acceptance: "Uses 'Nice shot!' fallback if needed"
+
+---
+
+milestone: "MS-006"
+title: "Chat Area Component"
+description: "Scrollable chat log with message history"
+priority: 2
+status: pending
+estimated-hours: 1
+tasks:
+  - task: "MS-006-T1"
+    description: "Create Chat component"
+    file: "frontend/src/chat/Chat.jsx"
+    test: "Messages append to scrollable area"
+    acceptance: "Auto-scrolls to bottom on new message"
+  
+  - task: "MS-006-T2"
+    description: "Clear chat on game reset"
+    file: "frontend/src/App.jsx"
+    test: "Chat array resets when game ends"
+    acceptance: "Empty chat on new game start"
+
+---
+
+milestone: "MS-007"
+title: "Coin Flip & Settings"
+description: "Coin flip animation and role preference storage"
+priority: 2
+status: pending
+estimated-hours: 0.5
+tasks:
+  - task: "MS-007-T1"
+    description: "Create CoinFlipAnimation component"
+    file: "frontend/src/ui/CoinFlipAnimation.jsx"
+    test: "Shows rotation animation"
+    acceptance: "Random or user-selected first player"
+  
+  - task: "MS-007-T2"
+    description: "Save role preference to localStorage"
+    file: "frontend/src/settings/ApiKeyPrompt.jsx"
+    test: "Role preference persists across reloads"
+    acceptance: "Re-read on next visit"
+
+---
+
+milestone: "MS-008"
+title: "API Key & Settings"
+description: "Empty API key field at startup"
+priority: 1
+status: pending
+estimated-hours: 0.5
+tasks:
+  - task: "MS-008-T1"
+    description: "Create API key input field"
+    file: "frontend/src/settings/ApiKeyPrompt.jsx"
+    test: "Empty field accepts any key"
+    acceptance: "Stores in localStorage"
+  
+  - task: "MS-008-T2"
+    description: "Validate Ollama API key"
+    file: "frontend/src/settings/ApiKeyPrompt.jsx"
+    test: "Shows error if localhost:11434 unreachable"
+    acceptance: "Warns user if Ollama not running"
+
+---
+
+milestone: "MS-009"
+title: "Accessibility & Quality Checks"
+description: "WCAG 2.1 AA compliance verification"
+priority: 3
+status: pending
+estimated-hours: 1
+tasks:
+  - task: "MS-009-T1"
+    description: "Verify semantic HTML elements"
+    file: "frontend/src/**/*"
+    test: "npx axe-core or manual check"
+    acceptance: "Screen readers announce all actions"
+  
+  - task: "MS-009-T2"
+    description: "Test keyboard navigation"
+    file: "**/*"
+    test: "Navigate entire app with keyboard only"
+    acceptance: "Tab/Enter works for all actions"
+
+---
+
+milestone: "MS-010"
+title: "Integration & CI/CD"
+description: "GitHub Actions pipeline and final testing"
+priority: 4
+status: pending
+estimated-hours: 0.5
+tasks:
+  - task: "MS-010-T1"
+    description: "Run all unit tests"
+    file: ".github/workflows/build-and-test.yaml"
+    test: "npm test passes"
+    acceptance: "All tests green"
+  
+  - task: "MS-010-T2"
+    description: "Build for production"
+    file: "frontend/package.json"
+    test: "npm run build succeeds"
+    acceptance: "dist/ folder created"
+
+---
+
+## Milestone Dependencies
+
+```
+MS-001 → MS-009
+MS-002 → MS-001
+MS-003 → MS-004 → MS-006
+MS-005 → MS-006
+MS-007 → MS-001
+MS-008 → MS-001
+MS-009 → MS-010
+MS-010 → Final Release
+```
+
+---
+
+## Success Criteria
+
+✅ **All 10 milestones complete**
+✅ **All unit tests passing**
+✅ **Accessibility audit clean**
+✅ **CI/CD pipeline green**
+✅ **Production build ready**
+
+---
+
+## Tick-able Units
+
+Each **task** is a tick-box:
+- Can be tested independently
+- Can be reviewed separately
+- Can be committed to CI/CD
+
+---
+
+Ready to start implementing? I'll spawn the Developer subagent to work on **MS-001** (Core Game Board & Win Detection) first, then we tick it off and move to **MS-002**.
+
+**Confirm: Start implementation with MS-001?** 🚀

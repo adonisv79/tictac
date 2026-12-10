@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 
 function Cell({ index, cellValue, handleClick }) {
   return (
@@ -6,20 +6,26 @@ function Cell({ index, cellValue, handleClick }) {
       className={`cell ${cellValue ? `filled ${cellValue}` : ''}`}
       onClick={handleClick}
       tabIndex={0}
-      aria-label={`Cell ${index}, ${cellValue || 'empty'} (${xNext ? 'X' : 'O'}'
+      aria-label={`Cell ${index}, ${cellValue || 'empty'}`}
       onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          handleClick()
+        if (
+          e.key === 'Enter' ||
+          e.key === ' ' ||
+          e.key === 'ArrowLeft' ||
+          e.key === 'ArrowRight'
+        ) {
+          handleClick();
         }
       }}
     >
-      {cellValue && (
-        <span className={`${cellValue === 'X' ? 'text-x' : 'text-o'}`}>
-          {cellValue}
-        </span>
+      {cellValue === 'X' && (
+        <span className="text-x">X</span>
+      )}
+      {cellValue === 'O' && (
+        <span className="text-o">O</span>
       )}
     </button>
-  )
+  );
 }
 
-export default Cell
+export default Cell;

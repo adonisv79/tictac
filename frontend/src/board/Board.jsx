@@ -1,33 +1,16 @@
-import React from 'react'
-import Cell from './Cell.jsx'
-import { getWinner } from '../utils/winDetector.js'
+import React from 'react';
+import Cell from './Cell';
 
 function Board({ board, xNext, handleMove, xWins, oWins, totalRounds, winner }) {
-  const renderWinner = () => {
-    if (winner === 'X') {
-      return (
-        <div className="winner-x">
-          <h2>😎 X Wins!</h2>
-          <p>Overall score: X {xWins} - {oWins} O</p>
-          <p>Round {totalRounds} complete.</p>
-        </div>
-      )
-    }
-    if (winner === 'O') {
-      return (
-        <div className="winner-o">
-          <h2>🎯 O Wins!</h2>
-          <p>Overall score: X {xWins} - {oWins} O</p>
-          <p>Round {totalRounds} complete.</p>
-        </div>
-      )
-    }
-    return null
-  }
-
   return (
     <div className="board">
-      {renderWinner()}
+      {winner && (
+        <div className="winner-message wins">
+          <h2>🎉 {winner === 'X' ? 'X' : 'O'} Wins!</h2>
+          <p>Score: {xWins} - {oWins}</p>
+          <p>Round {winner === 'X' ? 'X' : 'O'} wins the match!</p>
+        </div>
+      )}
       <div className="board-row">
         <Cell
           index={0}
@@ -79,13 +62,12 @@ function Board({ board, xNext, handleMove, xWins, oWins, totalRounds, winner }) 
           handleClick={() => handleMove(8)}
         />
       </div>
-
-      <div className="score">
-        <p>X: {xWins} - {oWins}: O</p>
+      <div className="score-display">
+        <p>Score: X {xWins} - {oWins} O</p>
         <p>Round {totalRounds}/5</p>
       </div>
     </div>
-  )
+  );
 }
 
-export default Board
+export default Board;

@@ -3,23 +3,23 @@ epic: TIC-TAC-TOE-MVP-v1.yaml
 version: "1.0.0"
 status: approved
 title: "Human vs AI TicTacToe — Smart Play with Friendly Banter"
-description: "Best-of-5 match between human and AI opponent using Ollama API. Features minimax perfect AI, friendly trash talk after every move, persistent chat, role flipping (winner→O/second, loser→X/first), coin flip animation."
+description: "5-round best-of-5 match between human and AI opponent using Ollama. Features minimax perfect AI, trash talk after each move, persistent chat, role flipping, coin flip animation."
 tech-stack:
   frontend: "React + Vite"
-  backend: "None (Ollama API only at localhost:11434)"
-  storage: "LocalStorage (board, chat, role preferences, API key)"
+  backend: "None (Ollama API only)"
+  storage: "LocalStorage (board, chat, role preferences)"
   ai-model: "qwen3.5:9b or any model via API key"
 features:
   - "3x3 game board (semantic HTML, WCAG accessible)"
-  - "Smart AI with minimax algorithm (guaranteed win or draw, never loses)"
+  - "Smart AI with minimax algorithm (never loses, only wins or draws)"
   - "Friendly banter after EVERY move (via Ollama API)"
-  - "Best of 5 round matches (first to 3 wins = overall match winner)"
-  - "Role flipping: winner becomes O (second player), loser becomes X (first player)"
-  - "Draws reset to fresh round (no win counter increment)"
-  - "Coin flip animation to determine first player"
-  - "Persistent chat log across rounds, clears after game ends"
-  - "Role preference stored in localStorage (always first/second)"
-  - "Empty API key field at startup for testers"
+  - "Best of 5 round matches (first to 3 wins)"
+  - "Role flipping: winner becomes O, loser becomes X next round"
+  - "Draws reset to fresh round"
+  - "Coin flip animation to start games"
+  - "Persistent chat log across rounds"
+  - "Role preference in localStorage"
+  - "Empty API key field at startup"
 acceptance-criteria:
   - "Game works in browser without backend server"
   - "AI uses minimax (guaranteed win or draw in optimal play)"
@@ -27,53 +27,82 @@ acceptance-criteria:
   - "Best of 5: 3 wins = overall champion"
   - "All banter via friendly tone"
   - "LocalStorage survives page refresh"
-  - "Coin flip runs when no persisted role"
-milestone-plan:
-  milestone-1: "Core 3x3 Board & Win Detection"
-  description: "Renders game grid, handles moves, detects win/draw"
-  deliverables:
-    - "frontend/src/App.jsx (main entry)"
-    - "frontend/src/Board.jsx (3x3 grid)"
-    - "frontend/src/WinDetector.jsx (win conditions)"
-  test: "Board renders, win detection triggers, draw triggers"
+milestone-breakdown:
+  milestone-1: "MS-001 - Core Game Board & Win Detection"
+  status: pending
+  tasks:
+    - "MS-001-T1: Create 3x3 grid using semantic HTML"
+    - "MS-001-T2: Add cell click handlers"
+    - "MS-001-T3: Implement win detection algorithm"
+    - "MS-001-T4: Add draw detection"
+  acceptance: "Board renders, clicks work, win detection accurate, draw detection works"
   
-  milestone-2: "Round Manager & Role Flipping"
-  description: "Tracks wins across rounds, flips roles after each round"
-  deliverables:
-    - "frontend/src/RoundManager.jsx"
-    - "frontend/src/RoleFlipper.jsx"
-  test: "Role flips after win: winner→O, loser→X"
+  milestone-2: "MS-002 - Round Management & State"
+  status: pending
+  tasks:
+    - "MS-002-T1: Create round tracker component"
+    - "MS-002-T2: Implement role flipping algorithm"
+  acceptance: "Round count increments, wins tracked, roles flip correctly"
   
-  milestone-3: "Minimax AI & Ollama Integration"
-  description: "Connects to Ollama API, implements minimax, responds with banter"
-  deliverables:
-    - "frontend/src/AI/MinimaxEngine.jsx"
-    - "frontend/src/AI/OllamaConnector.jsx"
-    - "frontend/src/AI/BanterGenerator.jsx"
-  test: "AI makes perfect moves, banter appears, API key used"
+  milestone-3: "MS-003 - Minimax AI Engine"
+  status: pending
+  tasks:
+    - "MS-003-T1: Implement minimax recursive function"
+    - "MS-003-T2: Handle first move optimization"
+  acceptance: "Returns best move, AI never loses"
+  
+  milestone-4: "MS-004 - Ollama API Integration"
+  status: pending
+  tasks:
+    - "MS-004-T1: Create OllamaConnector class"
+    - "MS-004-T2: Extract move index from AI response"
+    - "MS-004-T3: Handle API errors gracefully"
+  acceptance: "API calls work, errors handled"
+  
+  milestone-5: "MS-005 - Banter Generation System"
+  status: pending
+  tasks:
+    - "MS-005-T1: Create BanterGenerator component"
+    - "MS-005-T2: Add loading spinner"
+    - "MS-005-T3: Implement fallback banter templates"
+  acceptance: "Friendly banter, loading states, fallback works"
+  
+  milestone-6: "MS-006 - Chat Area Component"
+  status: pending
+  tasks:
+    - "MS-006-T1: Create Chat component"
+    - "MS-006-T2: Clear chat on game reset"
+  acceptance: "Messages append, auto-scroll works"
+  
+  milestone-7: "MS-007 - Coin Flip & Settings"
+  status: pending
+  tasks:
+    - "MS-007-T1: Create CoinFlipAnimation component"
+    - "MS-007-T2: Save role preference to localStorage"
+  acceptance: "Coin flip animation, preference persists"
+  
+  milestone-8: "MS-008 - API Key & Settings"
+  status: pending
+  tasks:
+    - "MS-008-T1: Create API key input field"
+    - "MS-008-T2: Validate Ollama API key"
+  acceptance: "Empty field accepts any key, validates localhost"
+  
+  milestone-9: "MS-009 - Accessibility & Quality Checks"
+  status: pending
+  tasks:
+    - "MS-009-T1: Verify semantic HTML elements"
+    - "MS-009-T2: Test keyboard navigation"
+  acceptance: "WCAG 2.1 AA compliant"
+  
+  milestone-10: "MS-010 - Integration & CI/CD"
+  status: pending
+  tasks:
+    - "MS-010-T1: Run all unit tests"
+    - "MS-010-T2: Build for production"
+  acceptance: "All tests passing, production build ready"
 
-  milestone-4: "Friendly Banter & Chat Area"
-  description: "Chat component, append banter messages, scroll behavior"
-  deliverables:
-    - "frontend/src/Chat.jsx"
-    - "frontend/src/api/banterApi.js"
-    - "frontend/src/utils/chatHelpers.js"
-  test: "Chat persists across rounds, clears after match"
-
-  milestone-5: "Coin Flip & LocalStorage"
-  description: "Coin flip animation, localStorage for state/role preference"
-  deliverables:
-    - "frontend/src/CoinFlipAnimation.jsx"
-    - "frontend/src/Settings.jsx"
-  test: "Coin flip runs, role persists, prefers localStorage value"
-
-  milestone-6: "API Key Prompt & Settings"
-  description: "Empty API key input field at boot"
-  deliverables:
-    - "frontend/src/Settings/ApiKeyPrompt.jsx"
-  test: "Empty field displays, accepts any API key"
+open-questions: []
 
 ---
 # End of Epic
-status: approved
-specification-path: "docs/SPEC.md"
